@@ -1,4 +1,4 @@
-scrapling[fetchers]>=0.4.15
+scrapling[fetchers]==0.4.15
 pyside6>=6.8.0
 sqlalchemy>=2.0.30
 pydantic>=2.10.0
