@@ -1,0 +1,73 @@
+name: SampleForum
+version: 1.0.0
+domains:
+  - example-forum.org
+  - www.example-forum.org
+site_type: forum
+description: Sample declarative profile for phpBB-style forum listings and topic pages
+
+authentication:
+  required: true
+  method: form
+  username_field: login_username
+  password_field: login_password
+
+listing:
+  topic_row_selector: "tr.hl-tr, tr.tCenter"
+  topic_link_selector:
+    css:
+      - "a.tt-text.topictitle"
+      - "a.med.tLink"
+      - "a.topictitle"
+    attribute: "href"
+  listing_size_selector:
+    css:
+      - "td.tor-size span"
+      - "td.small.nowrap p"
+      - ".tor-size"
+    regex: '(\d+(?:[\.,]\d+)?\s*(?:[KMGTP]?B|[КМГТП]?Б))'
+  next_page_selector:
+    css:
+      - "a.pg[href*='start=']"
+      - "a[rel='next']"
+      - ".pagination a.next"
+    attribute: "href"
+    xpath:
+      - "//a[contains(text(), 'Next') or contains(text(), '»') or contains(text(), 'След')]"
+
+topic:
+  title_selector:
+    css:
+      - "h1.maintitle a"
+      - "h1.maintitle"
+      - "h1"
+  torrent_size_selector:
+    css:
+      - ".attach_link span"
+      - ".tor-size"
+    regex: '(\d+(?:[\.,]\d+)?\s*(?:[KMGTP]?B|[КМГТП]?Б))'
+  image_selector:
+    css:
+      - "var.postImg"
+      - "img.postImg"
+      - ".post_body img"
+    attribute: "title"
+  author_selector:
+    css:
+      - ".post-author a.poster-name"
+      - ".poster-name"
+  category_selector:
+    css:
+      - "#nav-links a.nav:last-of-type"
+      - ".nav:last-of-type"
+  date_selector:
+    css:
+      - ".post_body p.small"
+      - ".post-date"
+
+options:
+  download_images: true
+  save_html_snapshot: false
+  request_delay: 1.5
+  browser_mode: http
+  respect_robots_txt: true

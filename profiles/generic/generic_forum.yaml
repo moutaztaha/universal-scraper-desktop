@@ -1,0 +1,65 @@
+name: Generic Forum
+version: 1.0.0
+domains:
+  - example.com
+site_type: forum
+description: Generic fallback profile for standard forum software (phpBB, XenForo, vBulletin, Discourse)
+
+authentication:
+  required: false
+  method: none
+
+listing:
+  topic_link_selector:
+    css:
+      - "a.topictitle"
+      - "a.topic-title"
+      - "a[href*='viewtopic.php?t=']"
+      - "a[href*='/threads/']"
+      - "a[href*='/t/']"
+      - ".topic-list a"
+  next_page_selector:
+    css:
+      - "a[rel='next']"
+      - ".pagination a.next"
+      - ".paginator .next"
+    xpath:
+      - "//a[contains(text(), 'Next') or contains(text(), '»') or contains(text(), 'След')]"
+  topic_row_selector: "table tr, .topic-row, .structItem"
+
+topic:
+  title_selector:
+    css:
+      - "h1.maintitle"
+      - "h1.topic-title"
+      - "h1"
+      - "title"
+  torrent_size_selector:
+    css:
+      - ".tor-size"
+      - ".torrent-size"
+      - ".size"
+    regex: '(\d+(?:[\.,]\d+)?\s*(?:[KMGTP]?B|[КМГТП]?Б))'
+  image_selector:
+    css:
+      - ".post_body img"
+      - ".message-body img"
+      - ".post-content img"
+    attribute: "src"
+  author_selector:
+    css:
+      - ".username"
+      - ".author"
+      - ".poster"
+  date_selector:
+    css:
+      - ".post-date"
+      - "time"
+      - ".date"
+
+options:
+  download_images: true
+  save_html_snapshot: false
+  request_delay: 1.0
+  browser_mode: http
+  respect_robots_txt: true

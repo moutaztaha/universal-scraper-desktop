@@ -1,0 +1,65 @@
+name: Indeed
+version: 1.0.0
+created_at: "2026-09-22T16:00:00Z"
+updated_at: "2026-09-22T16:00:00Z"
+version_history:
+  - version: "1.0.0"
+    date: "2026-09-22"
+    changes: "Initial declarative profile for Indeed job search listings."
+    author: "UniversalScraper"
+domains:
+  - indeed.com
+  - www.indeed.com
+site_type: listing
+description: Declarative profile for Indeed job search, job titles, companies, locations, and salaries
+
+authentication:
+  required: false
+  method: none
+
+listing:
+  topic_row_selector: "div.job_seen_beacon, div.cardOutline"
+  topic_link_selector:
+    css:
+      - "h2.jobTitle a"
+      - "a.jcs-JobTitle"
+      - "a[id^='job_']"
+    attribute: "href"
+  listing_size_selector:
+    css:
+      - "div.salary-snippet-container"
+      - "div.metadata.salary-snippet-container"
+      - "div[data-testid='attribute_snippet_testid']"
+  next_page_selector:
+    css:
+      - "a[data-testid='pagination-page-next']"
+      - "nav[aria-label='pagination'] a:last-child"
+    attribute: "href"
+
+topic:
+  title_selector:
+    css:
+      - "h1.jobsearch-JobInfoHeader-title"
+      - "h2.jobTitle"
+      - "title"
+  author_selector:
+    css:
+      - "div[data-testid='inlineHeader-companyName']"
+      - "span[data-testid='company-name']"
+  category_selector:
+    css:
+      - "div[data-testid='inlineHeader-companyLocation']"
+      - "div[data-testid='text-location']"
+  content_selector:
+    css:
+      - "div#jobDescriptionText"
+      - "div.jobsearch-jobDescriptionText"
+
+options:
+  download_images: false
+  max_images_per_topic: 0
+  max_concurrency: 2
+  save_html_snapshot: false
+  request_delay: 2.0
+  browser_mode: dynamic
+  respect_robots_txt: false

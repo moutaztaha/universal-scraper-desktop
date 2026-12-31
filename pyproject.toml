@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "universalscraper"
+version = "1.0.0"
+description = "Extensible Desktop Web Scraping & Local Archive Application powered by Scrapling and PySide6"
+authors = [{ name = "UniversalScraper Team" }]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "scrapling[fetchers]>=0.4.15",
+    "pyside6>=6.8.0",
+    "sqlalchemy>=2.0.30",
+    "pydantic>=2.10.0",
+    "pyyaml>=6.0.2",
+    "python-dotenv>=1.0.1",
+    "keyring>=25.5.0",
+    "Pillow>=10.0.0",
+]
+
+[project.scripts]
+universalscraper = "app.main:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+pythonpath = ["."]
