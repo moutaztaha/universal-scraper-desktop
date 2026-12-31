@@ -5,11 +5,11 @@ from app.crawler.brave_bridge import BraveBridge
 
 
 def test_find_brave_executable():
-    """Verify finder returns a Path or None without crashing."""
+    """Verify finder returns a supported Chromium-based Path or None without crashing."""
     exe = BraveBridge.find_brave_executable()
     if exe is not None:
         assert isinstance(exe, Path)
-        assert exe.name.lower() == "brave.exe"
+        assert exe.name.lower() in {"brave.exe", "chrome.exe", "msedge.exe", "chromium.exe"}
 
 
 def test_is_port_listening_closed_port():
